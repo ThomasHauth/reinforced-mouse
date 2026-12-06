@@ -86,6 +86,29 @@ penalty for every step, so faster is better. An attempt ends after 60 seconds.
 is going. The critic sees the labyrinth and the mouse's true position. It is only used in training, so the
 finished mouse depends on touch alone.
 
+**The two networks.** The actor makes the decisions and is all that the finished mouse needs. The number in each box
+is the size of the layer, and ELU is its activation function.
+
+```mermaid
+flowchart TB
+    subgraph actor["Actor: drives the mouse"]
+        direction LR
+        touch["<b>5 inputs</b><br>3 touch sensors<br>2 wheel speeds<br>chosen last"] --> encoder["Linear, 64<br>ELU"]
+        encoder --> memory["<b>GRU, 128</b><br>memory"]
+        memory -- "kept for the next step" --> memory
+        memory --> head["Linear, 64<br>ELU"]
+        head --> wheels["<b>2 outputs</b><br>left and right<br>wheel speed"]
+    end
+    subgraph critic["Critic: only used in training"]
+        direction LR
+        state["<b>24 inputs</b><br>5 as for the actor<br>19 from the<br>simulation"] --> hidden1["Linear, 256<br>ELU"]
+        hidden1 --> hidden2["Linear, 128<br>ELU"]
+        hidden2 --> value["<b>1 output</b><br>how well the<br>attempt is going"]
+    end
+    actor ~~~ critic
+    style critic stroke-dasharray: 6 4
+```
+
 **New labyrinths.** Every episode uses a random labyrinth from a pool of 4096. The evaluation uses labyrinths
 generated separately from those.
 
