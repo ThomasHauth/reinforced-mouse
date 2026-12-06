@@ -7,6 +7,12 @@ touch sensors on its nose: left, centre and right.
 - **Training:** reinforcement learning (PPO) with Ray RLlib
 - **Labyrinths:** random, 6×6 cells, about 15 corners between start and target, up to three dead ends
 
+<a href="[https://github.com/user-attachments/assets/43e9653a-d9c4-4461-a86f-6004c79cbc8e](https://github.com/user-attachments/assets/46dbd893-51ff-4487-9420-529272a99bf0)">
+  <img src="https://github.com/user-attachments/assets/46dbd893-51ff-4487-9420-529272a99bf0" width="100%" alt="75 mice drive through the same labyrinth at the same time. The red one reaches the target first.">
+</a>
+
+*Running the results of all training iterations in the same Labyrinth, red mouse wins*
+
 ![Dozens of small labyrinths in a grid that reaches to the horizon, each with one blue mouse](docs/training.png)
 
 *Training in Isaac Lab: 4096 mice learn at the same time, each in its own labyrinth.*
