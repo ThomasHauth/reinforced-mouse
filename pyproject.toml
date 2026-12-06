@@ -1,0 +1,58 @@
+[project]
+name = "reinforced-mouse"
+version = "0.1.0"
+description = "A touch-only Micromouse that learns to solve a labyrinth: Isaac Lab (Newton) simulation, Ray RLlib training."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "isaaclab==3.0.0",
+    "ray[rllib]==2.61.0",
+    "torch==2.11.0",
+    "torchvision==0.26.0",
+    "matplotlib>=3.10.3",
+    "pillow>=12.3.0",
+]
+
+[project.scripts]
+mouse-train = "reinforced_mouse.train:main"
+mouse-evaluate = "reinforced_mouse.evaluate:main"
+
+[dependency-groups]
+dev = ["pytest"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/reinforced_mouse"]
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }
+torchvision = { index = "pytorch-cu130" }
+
+[tool.uv]
+prerelease = "if-necessary-or-explicit"
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+# Copied from Isaac Lab v3.0.0 tools/wheel_builder/uv-overrides.txt, which its
+# installation guide requires for installs from the published wheel.
+override-dependencies = [
+    "numpy>=2",
+    "mujoco~=3.12.0",
+    "mujoco-warp~=3.12.0",
+    "newton[sim]==1.6.1",
+    "newton-usd-schemas>=0.5.0",
+    "usd-exchange==3.0.1",
+    "torch==2.11.0",
+    "torchvision==0.26.0",
+    "fsspec>=2026.6.0",
+    "packaging>=20,<27",
+    "urllib3>=2.8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
